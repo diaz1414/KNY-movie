@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { getStreamById, type PlayableStream } from '../services/streamService';
-import { STREAM_SERVERS, buildStreamUrl } from '../config/streamServers';
 import { LiveVideoPlayer } from '../components/live/LiveVideoPlayer';
 import { CustomPlayer } from '../components/CustomPlayer';
 import Footer from '../components/Footer';
@@ -211,7 +210,7 @@ const Watch: React.FC = () => {
     return !isNaN(val) && val > 0 ? Math.floor(val) : 0;
   }, [searchParams]);
 
-  const [activeStartAt, setActiveStartAt] = useState<number>(startAtParam);
+  const [, setActiveStartAt] = useState<number>(startAtParam);
   const [savedProgressSeconds, setSavedProgressSeconds] = useState<number>(0);
   const [showResumeBanner, setShowResumeBanner] = useState<boolean>(false);
 
