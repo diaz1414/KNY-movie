@@ -20,7 +20,7 @@
 
     <!-- Tailwind & Global Styles -->
     <link rel="stylesheet" href="/src/index.css">
-<link rel="prefetch" href="/watch.html" as="document">
+    <link rel="prefetch" href="/watch.html" as="document">
 
     <!-- Adsterra Ads -->
 
@@ -288,7 +288,7 @@
             if (window.top && window.top !== window.self) {
                 try {
                     window.parent.postMessage({ type: 'YKN_BACK' }, '*');
-                } catch (err) {}
+                } catch (err) { }
                 if (window.top.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) {
                     window.top.history.back();
                 } else {
@@ -311,7 +311,7 @@
             if (window.top && window.top !== window.self) {
                 try {
                     window.parent.postMessage({ type: 'YKN_NAVIGATE', url: url }, '*');
-                } catch (err) {}
+                } catch (err) { }
                 window.top.location.href = url;
             } else {
                 window.location.href = url;
@@ -459,8 +459,7 @@
     <div class="container mx-auto max-w-[1440px] p-6 md:p-8 pb-[22rem] md:pb-[25rem]" id="main-container"
         style="display: none;">
         <nav class="animate-slide-up [animation-delay:0.1s]">
-            <a href="/"
-                onclick="goBack(event)"
+            <a href="/" onclick="goBack(event)"
                 class="back-nav inline-flex items-center gap-3 text-white/60 hover:text-white no-underline font-semibold text-[0.85rem] uppercase tracking-[2px] mb-12 px-5 py-3 rounded-full bg-white/3 border border-white/10 backdrop-blur-xl transition-all duration-500 hover:bg-white/10 hover:-translate-x-2 cursor-pointer">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i>
                 <span data-lang-key="back">Home</span>
@@ -1415,9 +1414,9 @@
 
                 function getPlayerUrl(serverBase, sNum, eNum) {
                     const extra = isAutoNextEnabled ? (serverBase.includes('vidlink') ? '&autonext=true' : '?autonext=1') : '';
-                    if (serverBase.includes('player1ykn.codai.site') || serverBase.includes('player1.ykn.my.id')) return `https://player1ykn.codai.site/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
-                    if (serverBase.includes('player2ykn.codai.site') || serverBase.includes('player2.ykn.my.id')) return `https://player2ykn.codai.site/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
-                    if (serverBase.includes('player3ykn.codai.site') || serverBase.includes('player3.ykn.my.id')) return `https://player3ykn.codai.site/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
+                    if (serverBase.includes('player1ykn.dorashin.my.id') || serverBase.includes('player1.ykn.my.id')) return `https://player1ykn.dorashin.my.id/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
+                    if (serverBase.includes('player2ykn.dorashin.my.id') || serverBase.includes('player2.ykn.my.id')) return `https://player2ykn.dorashin.my.id/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
+                    if (serverBase.includes('player3ykn.dorashin.my.id') || serverBase.includes('player3.ykn.my.id')) return `https://player3ykn.dorashin.my.id/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
                     if (serverBase.includes('vidsrc.sh')) return `https://vidsrc.sh/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
                     if (serverBase.includes('vidsrc2.ru')) return `https://vidsrc2.ru/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
                     if (serverBase.includes('vidsrc.ir')) return `https://vidsrc.ir/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
@@ -1449,7 +1448,7 @@
                                 topUrl.searchParams.set('e', currentEp);
                             }
                             window.top.history.replaceState(null, '', topUrl.pathname + topUrl.search + topUrl.hash);
-                        } catch (e) {}
+                        } catch (e) { }
                     }
                     saveProgress(currentSeason, currentEp, currentServerIndex);
                 }
@@ -1539,9 +1538,9 @@
                     if (isComingSoon) return;
                     const type = isTV ? 'tv' : 'movie';
                     servers = [
-                        { name: 'Server 1 (YKN Primary)', icon: 'play-circle', url: isTV ? getPlayerUrl('player1ykn.codai.site', currentSeason, currentEp) : `https://player1ykn.codai.site/embed/movie/${movieId}` },
-                        { name: 'Server 2 (YKN Backup)', icon: 'play-circle', url: isTV ? getPlayerUrl('player2ykn.codai.site', currentSeason, currentEp) : `https://player2ykn.codai.site/embed/movie/${movieId}` },
-                        { name: 'Server 3 (YKN Mirror)', icon: 'play-circle', url: isTV ? getPlayerUrl('player3ykn.codai.site', currentSeason, currentEp) : `https://player3ykn.codai.site/embed/movie/${movieId}` },
+                        { name: 'Server 1 (YKN Primary)', icon: 'play-circle', url: isTV ? getPlayerUrl('player1ykn.dorashin.my.id', currentSeason, currentEp) : `https://player1ykn.dorashin.my.id/embed/movie/${movieId}` },
+                        { name: 'Server 2 (YKN Backup)', icon: 'play-circle', url: isTV ? getPlayerUrl('player2ykn.dorashin.my.id', currentSeason, currentEp) : `https://player2ykn.dorashin.my.id/embed/movie/${movieId}` },
+                        { name: 'Server 3 (YKN Mirror)', icon: 'play-circle', url: isTV ? getPlayerUrl('player3ykn.dorashin.my.id', currentSeason, currentEp) : `https://player3ykn.dorashin.my.id/embed/movie/${movieId}` },
                         { name: 'Server 4 (VidSrc Primary)', icon: 'play-circle', url: isTV ? getPlayerUrl('vidsrc.sh', currentSeason, currentEp) : `https://vidsrc.sh/embed/movie/${movieId}` },
                         { name: 'Server 5 (VidSrc Backup)', icon: 'play-circle', url: isTV ? getPlayerUrl('vidsrc2.ru', currentSeason, currentEp) : `https://vidsrc2.ru/embed/movie/${movieId}` },
                         { name: 'Server 6 (VidSrc Mirror)', icon: 'play-circle', url: isTV ? getPlayerUrl('vidsrc.ir', currentSeason, currentEp) : `https://vidsrc.ir/embed/movie/${movieId}` },

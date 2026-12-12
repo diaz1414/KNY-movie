@@ -14,36 +14,36 @@ export interface StreamServerConfig {
  * - Server 7 to 13: Server cadangan lainnya (vidlink, autoembed, vidsrc.cc, multiembed, warezcdn, nontongo, 2embed)
  */
 export const STREAM_SERVERS: StreamServerConfig[] = [
-  // ── 1-3: Custom Shield Domains (codai.site - Auto Sub Indo & Resume Support) ──
+  // ── 1-3: Custom Shield Domains (dorashin.my.id - Auto Sub Indo & Resume Support) ──
   {
     id: 'server-1',
     name: 'Server 1 (YKN Primary)',
-    base: 'player1ykn.codai.site',
+    base: 'player1ykn.dorashin.my.id',
     getMovieUrl: (id, startAt) =>
-      `https://player1ykn.codai.site/embed/movie/${id}?ds_lang=id,en${startAt && startAt > 0 ? `&startAt=${startAt}` : ''}`,
+      `https://player1ykn.dorashin.my.id/embed/movie/${id}?ds_lang=id,en${startAt && startAt > 0 ? `&startAt=${startAt}` : ''}`,
     getTvUrl: (id, season, episode, isAutoNext, startAt) =>
-      `https://player1ykn.codai.site/embed/tv/${id}/${season}/${episode}?ds_lang=id,en${isAutoNext ? '&autonext=1' : ''}${startAt && startAt > 0 ? `&startAt=${startAt}` : ''}`,
-    getTvSeriesUrl: (id) => `https://player1ykn.codai.site/embed/tv/${id}?ds_lang=id,en`
+      `https://player1ykn.dorashin.my.id/embed/tv/${id}/${season}/${episode}?ds_lang=id,en${isAutoNext ? '&autonext=1' : ''}${startAt && startAt > 0 ? `&startAt=${startAt}` : ''}`,
+    getTvSeriesUrl: (id) => `https://player1ykn.dorashin.my.id/embed/tv/${id}?ds_lang=id,en`
   },
   {
     id: 'server-2',
     name: 'Server 2 (YKN Backup)',
-    base: 'player2ykn.codai.site',
+    base: 'player2ykn.dorashin.my.id',
     getMovieUrl: (id, startAt) =>
-      `https://player2ykn.codai.site/embed/movie/${id}?ds_lang=id,en${startAt && startAt > 0 ? `&startAt=${startAt}` : ''}`,
+      `https://player2ykn.dorashin.my.id/embed/movie/${id}?ds_lang=id,en${startAt && startAt > 0 ? `&startAt=${startAt}` : ''}`,
     getTvUrl: (id, season, episode, isAutoNext, startAt) =>
-      `https://player2ykn.codai.site/embed/tv/${id}/${season}/${episode}?ds_lang=id,en${isAutoNext ? '&autonext=1' : ''}${startAt && startAt > 0 ? `&startAt=${startAt}` : ''}`,
-    getTvSeriesUrl: (id) => `https://player2ykn.codai.site/embed/tv/${id}?ds_lang=id,en`
+      `https://player2ykn.dorashin.my.id/embed/tv/${id}/${season}/${episode}?ds_lang=id,en${isAutoNext ? '&autonext=1' : ''}${startAt && startAt > 0 ? `&startAt=${startAt}` : ''}`,
+    getTvSeriesUrl: (id) => `https://player2ykn.dorashin.my.id/embed/tv/${id}?ds_lang=id,en`
   },
   {
     id: 'server-3',
     name: 'Server 3 (YKN Mirror)',
-    base: 'player3ykn.codai.site',
+    base: 'player3ykn.dorashin.my.id',
     getMovieUrl: (id, startAt) =>
-      `https://player3ykn.codai.site/embed/movie/${id}?ds_lang=id,en${startAt && startAt > 0 ? `&startAt=${startAt}` : ''}`,
+      `https://player3ykn.dorashin.my.id/embed/movie/${id}?ds_lang=id,en${startAt && startAt > 0 ? `&startAt=${startAt}` : ''}`,
     getTvUrl: (id, season, episode, isAutoNext, startAt) =>
-      `https://player3ykn.codai.site/embed/tv/${id}/${season}/${episode}?ds_lang=id,en${isAutoNext ? '&autonext=1' : ''}${startAt && startAt > 0 ? `&startAt=${startAt}` : ''}`,
-    getTvSeriesUrl: (id) => `https://player3ykn.codai.site/embed/tv/${id}?ds_lang=id,en`
+      `https://player3ykn.dorashin.my.id/embed/tv/${id}/${season}/${episode}?ds_lang=id,en${isAutoNext ? '&autonext=1' : ''}${startAt && startAt > 0 ? `&startAt=${startAt}` : ''}`,
+    getTvSeriesUrl: (id) => `https://player3ykn.dorashin.my.id/embed/tv/${id}?ds_lang=id,en`
   },
 
   // ── 4-6: VidSrc Official Direct (Auto Sub Indo & Resume Support) ──
@@ -189,14 +189,14 @@ export const buildStreamUrl = (
   const extra = isAutoNextEnabled ? (server.base.includes('vidlink') ? '&autonext=true' : '?autonext=1') : '';
   const startParam = startAt && startAt > 0 ? `&startAt=${startAt}` : '';
   if (isTV) {
-    if (server.base.includes('player1ykn.codai.site') || server.base.includes('player1.ykn.my.id')) {
-      return `https://player1ykn.codai.site/embed/tv/${movieId}/${currentSeason}/${currentEpisode}?ds_lang=id,en${extra}${startParam}`;
+    if (server.base.includes('player1ykn.dorashin.my.id') || server.base.includes('player1.ykn.my.id')) {
+      return `https://player1ykn.dorashin.my.id/embed/tv/${movieId}/${currentSeason}/${currentEpisode}?ds_lang=id,en${extra}${startParam}`;
     }
-    if (server.base.includes('player2ykn.codai.site') || server.base.includes('player2.ykn.my.id')) {
-      return `https://player2ykn.codai.site/embed/tv/${movieId}/${currentSeason}/${currentEpisode}?ds_lang=id,en${extra}${startParam}`;
+    if (server.base.includes('player2ykn.dorashin.my.id') || server.base.includes('player2.ykn.my.id')) {
+      return `https://player2ykn.dorashin.my.id/embed/tv/${movieId}/${currentSeason}/${currentEpisode}?ds_lang=id,en${extra}${startParam}`;
     }
-    if (server.base.includes('player3ykn.codai.site') || server.base.includes('player3.ykn.my.id')) {
-      return `https://player3ykn.codai.site/embed/tv/${movieId}/${currentSeason}/${currentEpisode}?ds_lang=id,en${extra}${startParam}`;
+    if (server.base.includes('player3ykn.dorashin.my.id') || server.base.includes('player3.ykn.my.id')) {
+      return `https://player3ykn.dorashin.my.id/embed/tv/${movieId}/${currentSeason}/${currentEpisode}?ds_lang=id,en${extra}${startParam}`;
     }
     if (server.base.includes('vidsrc.sh') || server.base.includes('vidsrcme.su')) {
       return `https://vidsrc.sh/embed/tv/${movieId}/${currentSeason}/${currentEpisode}?ds_lang=id,en${extra}${startParam}`;
@@ -209,14 +209,14 @@ export const buildStreamUrl = (
     }
     return server.base;
   } else {
-    if (server.base.includes('player1ykn.codai.site') || server.base.includes('player1.ykn.my.id')) {
-      return `https://player1ykn.codai.site/embed/movie/${movieId}?ds_lang=id,en${startParam}`;
+    if (server.base.includes('player1ykn.dorashin.my.id') || server.base.includes('player1.ykn.my.id')) {
+      return `https://player1ykn.dorashin.my.id/embed/movie/${movieId}?ds_lang=id,en${startParam}`;
     }
-    if (server.base.includes('player2ykn.codai.site') || server.base.includes('player2.ykn.my.id')) {
-      return `https://player2ykn.codai.site/embed/movie/${movieId}?ds_lang=id,en${startParam}`;
+    if (server.base.includes('player2ykn.dorashin.my.id') || server.base.includes('player2.ykn.my.id')) {
+      return `https://player2ykn.dorashin.my.id/embed/movie/${movieId}?ds_lang=id,en${startParam}`;
     }
-    if (server.base.includes('player3ykn.codai.site') || server.base.includes('player3.ykn.my.id')) {
-      return `https://player3ykn.codai.site/embed/movie/${movieId}?ds_lang=id,en${startParam}`;
+    if (server.base.includes('player3ykn.dorashin.my.id') || server.base.includes('player3.ykn.my.id')) {
+      return `https://player3ykn.dorashin.my.id/embed/movie/${movieId}?ds_lang=id,en${startParam}`;
     }
     if (server.base.includes('vidsrc.sh') || server.base.includes('vidsrcme.su')) {
       return `https://vidsrc.sh/embed/movie/${movieId}?ds_lang=id,en${startParam}`;
