@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>YKN Movie - Watch</title>
     <meta name="description"
         content="Stream your favorite movies and series in the best quality on Yuk Kita Nonton (YKN)." />
@@ -136,6 +136,24 @@
 
         .modal-btn:active {
             transform: scale(0.98);
+        }
+
+        /* Fullscreen normalization to prevent mobile asymmetric clipping */
+        :fullscreen,
+        ::backdrop,
+        iframe:fullscreen,
+        div:fullscreen,
+        ::-webkit-full-screen {
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: 100vw !important;
+            max-height: 100vh !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            background: #000 !important;
         }
     </style>
     <script>
@@ -489,7 +507,7 @@
             -->
 
             <!-- Video Player -->
-            <div class="player-frame relative w-full aspect-video bg-black rounded-3xl overflow-hidden border border-white/8 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.9)] mb-20 transition-transform duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] md:rounded-3xl max-md:rounded-none max-md:w-[calc(100%+3rem)] max-md:-ml-6 animate-slide-up [animation-delay:0.4s]"
+            <div class="player-frame relative w-full aspect-video bg-black rounded-2xl md:rounded-3xl overflow-hidden border border-white/8 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.9)] mb-10 transition-transform duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] animate-slide-up [animation-delay:0.4s]"
                 id="player-wrapper">
                 <div
                     class="player-loader absolute inset-0 flex flex-col items-center justify-center bg-[#020202] z-[5] opacity-0 pointer-events-none transition-opacity duration-500 backdrop-blur-sm">
@@ -1397,6 +1415,12 @@
 
                 function getPlayerUrl(serverBase, sNum, eNum) {
                     const extra = isAutoNextEnabled ? (serverBase.includes('vidlink') ? '&autonext=true' : '?autonext=1') : '';
+                    if (serverBase.includes('player1ykn.codai.site') || serverBase.includes('player1.ykn.my.id')) return `https://player1ykn.codai.site/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
+                    if (serverBase.includes('player2ykn.codai.site') || serverBase.includes('player2.ykn.my.id')) return `https://player2ykn.codai.site/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
+                    if (serverBase.includes('player3ykn.codai.site') || serverBase.includes('player3.ykn.my.id')) return `https://player3ykn.codai.site/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
+                    if (serverBase.includes('vidsrc.sh')) return `https://vidsrc.sh/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
+                    if (serverBase.includes('vidsrc2.ru')) return `https://vidsrc2.ru/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
+                    if (serverBase.includes('vidsrc.ir')) return `https://vidsrc.ir/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
                     if (serverBase.includes('vidsrcme.su')) return `https://vidsrcme.su/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
                     if (serverBase.includes('vidsrcme.ru')) return `https://vidsrcme.ru/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
                     if (serverBase.includes('vidsrc-me.ru')) return `https://vidsrc-me.ru/embed/tv/${movieId}/${sNum}/${eNum}${extra}`;
@@ -1496,7 +1520,13 @@
                 window.addEventListener('message', (e) => {
                     // Supported event patterns from various providers
                     const data = e.data;
-                    const isEnded = (data.event === 'ended' || data.type === 'ended' || data === 'vidlink_ended' || data === 'vidsrc_ended');
+                    const isEnded = data && (
+                        data.event === 'ended' ||
+                        data.type === 'ended' ||
+                        data === 'vidlink_ended' ||
+                        data === 'vidsrc_ended' ||
+                        (data.type === 'PLAYER_EVENT' && data.data?.player_status === 'completed')
+                    );
 
                     if (isEnded && isAutoNextEnabled) {
                         console.log("Auto Next triggered by player event");
@@ -1509,20 +1539,23 @@
                     if (isComingSoon) return;
                     const type = isTV ? 'tv' : 'movie';
                     servers = [
-                        { name: 'Server 1 (Primary)', icon: 'play-circle', url: isTV ? getPlayerUrl('vidsrcme.su', currentSeason, currentEp) : `https://vidsrcme.su/embed/movie/${movieId}` },
-                        { name: 'Server 2 (Backup)', icon: 'play-circle', url: isTV ? getPlayerUrl('vidsrcme.ru', currentSeason, currentEp) : `https://vidsrcme.ru/embed/movie/${movieId}` },
-                        { name: 'Server 3 (Mirror)', icon: 'play-circle', url: isTV ? getPlayerUrl('vidsrc-me.ru', currentSeason, currentEp) : `https://vidsrc-me.ru/embed/movie/${movieId}` },
-                        { name: 'Server 4 (HD Stream)', icon: 'play-circle', url: isTV ? getPlayerUrl('vidlink.pro', currentSeason, currentEp) : `https://vidlink.pro/movie/${movieId}` },
-                        { name: 'Server 5 (Regional)', icon: 'play-circle', url: isTV ? getPlayerUrl('autoembed.co', currentSeason, currentEp) : `https://autoembed.co/movie/tmdb/${movieId}` },
-                        { name: 'Server 6 (Global)', icon: 'play-circle', url: isTV ? getPlayerUrl('vidsrc.cc', currentSeason, currentEp) : `https://vidsrc.cc/v2/embed/movie/${movieId}` },
-                        { name: 'Server 7 (Super)', icon: 'play-circle', url: isTV ? getPlayerUrl('multiembed.mov', currentSeason, currentEp) : `https://multiembed.mov/directstream.php?video_id=${movieId}&tmdb=1` },
-                        { name: 'Server 8 (Extended)', icon: 'play-circle', url: isTV ? getPlayerUrl('warezcdn.com', currentSeason, currentEp) : `https://embed.warezcdn.com/movie/${movieId}` },
-                        { name: 'Server 9 (Direct)', icon: 'play-circle', url: isTV ? getPlayerUrl('nontongo.win', currentSeason, currentEp) : `https://www.nontongo.win/embed/movie/${movieId}` },
-                        { name: 'Server 10 (Alternative)', icon: 'play-circle', url: isTV ? getPlayerUrl('2embed.cc', currentSeason, currentEp) : `https://www.2embed.cc/embed/${movieId}` }
+                        { name: 'Server 1 (YKN Primary)', icon: 'play-circle', url: isTV ? getPlayerUrl('player1ykn.codai.site', currentSeason, currentEp) : `https://player1ykn.codai.site/embed/movie/${movieId}` },
+                        { name: 'Server 2 (YKN Backup)', icon: 'play-circle', url: isTV ? getPlayerUrl('player2ykn.codai.site', currentSeason, currentEp) : `https://player2ykn.codai.site/embed/movie/${movieId}` },
+                        { name: 'Server 3 (YKN Mirror)', icon: 'play-circle', url: isTV ? getPlayerUrl('player3ykn.codai.site', currentSeason, currentEp) : `https://player3ykn.codai.site/embed/movie/${movieId}` },
+                        { name: 'Server 4 (VidSrc Primary)', icon: 'play-circle', url: isTV ? getPlayerUrl('vidsrc.sh', currentSeason, currentEp) : `https://vidsrc.sh/embed/movie/${movieId}` },
+                        { name: 'Server 5 (VidSrc Backup)', icon: 'play-circle', url: isTV ? getPlayerUrl('vidsrc2.ru', currentSeason, currentEp) : `https://vidsrc2.ru/embed/movie/${movieId}` },
+                        { name: 'Server 6 (VidSrc Mirror)', icon: 'play-circle', url: isTV ? getPlayerUrl('vidsrc.ir', currentSeason, currentEp) : `https://vidsrc.ir/embed/movie/${movieId}` },
+                        { name: 'Server 7 (HD Stream)', icon: 'play-circle', url: isTV ? getPlayerUrl('vidlink.pro', currentSeason, currentEp) : `https://vidlink.pro/movie/${movieId}` },
+                        { name: 'Server 8 (Regional)', icon: 'play-circle', url: isTV ? getPlayerUrl('autoembed.co', currentSeason, currentEp) : `https://autoembed.co/movie/tmdb/${movieId}` },
+                        { name: 'Server 9 (Global)', icon: 'play-circle', url: isTV ? getPlayerUrl('vidsrc.cc', currentSeason, currentEp) : `https://vidsrc.cc/v2/embed/movie/${movieId}` },
+                        { name: 'Server 10 (Super)', icon: 'play-circle', url: isTV ? getPlayerUrl('multiembed.mov', currentSeason, currentEp) : `https://multiembed.mov/directstream.php?video_id=${movieId}&tmdb=1` },
+                        { name: 'Server 11 (Extended)', icon: 'play-circle', url: isTV ? getPlayerUrl('warezcdn.com', currentSeason, currentEp) : `https://embed.warezcdn.com/movie/${movieId}` },
+                        { name: 'Server 12 (Direct)', icon: 'play-circle', url: isTV ? getPlayerUrl('nontongo.win', currentSeason, currentEp) : `https://www.nontongo.win/embed/movie/${movieId}` },
+                        { name: 'Server 13 (Alternative)', icon: 'play-circle', url: isTV ? getPlayerUrl('2embed.cc', currentSeason, currentEp) : `https://www.2embed.cc/embed/${movieId}` }
                     ];
 
                     if (customServer) {
-                        customServer.name = "Server 11 (Indo)";
+                        customServer.name = "Server VIP (Indo)";
                         customServer.icon = "play-circle";
                         servers.push(customServer);
                     }
