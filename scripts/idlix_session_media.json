@@ -1,0 +1,72 @@
+[
+  {
+    "type": "GET",
+    "endpoint": "/api/watch/session/media?contentType=movie&contentId=dcafa62a-bd25-48ec-aa4f-5ef45753f4fd",
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VAST version=\"3.0\">\n  <Ad id=\"qq288-preroll\">\n    <InLine>\n      <AdSystem version=\"1.0\">QQ288</AdSystem>\n      <AdTitle><![CDATA[QQ288 Ads Pre-Roll]]></AdTitle>\n      <Creatives>\n        <Creative id=\"creative-001\" sequence=\"1\">\n          <Linear>\n            <Duration>00:00:30</Duration>\n            <MediaFiles>\n              <MediaFile\n                id=\"qq288-mp4\"\n                delivery=\"progressive\"\n                type=\"video/mp4\"\n                width=\"1920\"\n                height=\"1080\"\n                bitrate=\"4000\"\n                scalable=\"true\"\n                maintainAspectRatio=\"true\"><![CDATA[https://www.asia9sports.com/wp-content/uploads/2016/06/06252.mp4]]></MediaFile>\n            </MediaFiles>\n          </Linear>\n        </Creative>\n      </Creatives>\n    </InLine>\n  </Ad>\n</VAST>\n"
+  },
+  {
+    "url": "https://z2.idlixku.com/api/watch/session/media?contentType=movie&contentId=dcafa62a-bd25-48ec-aa4f-5ef45753f4fd",
+    "status": 200,
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VAST version=\"3.0\">\n  <Ad id=\"qq288-preroll\">\n    <InLine>\n      <AdSystem version=\"1.0\">QQ288</AdSystem>\n      <AdTitle><![CDATA[QQ288 Ads Pre-Roll]]></AdTitle>\n      <Creatives>\n        <Creative id=\"creative-001\" sequence=\"1\">\n          <Linear>\n            <Duration>00:00:30</Duration>\n            <MediaFiles>\n              <MediaFile\n                id=\"qq288-mp4\"\n                delivery=\"progressive\"\n                type=\"video/mp4\"\n                width=\"1920\"\n                height=\"1080\"\n                bitrate=\"4000\"\n                scalable=\"true\"\n                maintainAspectRatio=\"true\"><![CDATA[https://www.asia9sports.com/wp-content/uploads/2016/06/06252.mp4]]></MediaFile>\n            </MediaFiles>\n          </Linear>\n        </Creative>\n      </Creatives>\n    </InLine>\n  </Ad>\n</VAST>\n"
+  },
+  {
+    "type": "GET",
+    "endpoint": "/api/watch/session/media?contentType=movie&slug=the-voice-of-hind-rajab-2025",
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VAST version=\"3.0\">\n  <Ad id=\"qq288-preroll\">\n    <InLine>\n      <AdSystem version=\"1.0\">QQ288</AdSystem>\n      <AdTitle><![CDATA[QQ288 Ads Pre-Roll]]></AdTitle>\n      <Creatives>\n        <Creative id=\"creative-001\" sequence=\"1\">\n          <Linear>\n            <Duration>00:00:30</Duration>\n            <MediaFiles>\n              <MediaFile\n                id=\"qq288-mp4\"\n                delivery=\"progressive\"\n                type=\"video/mp4\"\n                width=\"1920\"\n                height=\"1080\"\n                bitrate=\"4000\"\n                scalable=\"true\"\n                maintainAspectRatio=\"true\"><![CDATA[https://www.asia9sports.com/wp-content/uploads/2016/06/06252.mp4]]></MediaFile>\n            </MediaFiles>\n          </Linear>\n        </Creative>\n      </Creatives>\n    </InLine>\n  </Ad>\n</VAST>\n"
+  },
+  {
+    "url": "https://z2.idlixku.com/api/watch/session/media?contentType=movie&slug=the-voice-of-hind-rajab-2025",
+    "status": 200,
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VAST version=\"3.0\">\n  <Ad id=\"qq288-preroll\">\n    <InLine>\n      <AdSystem version=\"1.0\">QQ288</AdSystem>\n      <AdTitle><![CDATA[QQ288 Ads Pre-Roll]]></AdTitle>\n      <Creatives>\n        <Creative id=\"creative-001\" sequence=\"1\">\n          <Linear>\n            <Duration>00:00:30</Duration>\n            <MediaFiles>\n              <MediaFile\n                id=\"qq288-mp4\"\n                delivery=\"progressive\"\n                type=\"video/mp4\"\n                width=\"1920\"\n                height=\"1080\"\n                bitrate=\"4000\"\n                scalable=\"true\"\n                maintainAspectRatio=\"true\"><![CDATA[https://www.asia9sports.com/wp-content/uploads/2016/06/06252.mp4]]></MediaFile>\n            </MediaFiles>\n          </Linear>\n        </Creative>\n      </Creatives>\n    </InLine>\n  </Ad>\n</VAST>\n"
+  },
+  {
+    "type": "GET",
+    "endpoint": "/api/watch/session/media?type=movie&id=dcafa62a-bd25-48ec-aa4f-5ef45753f4fd",
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VAST version=\"3.0\">\n  <Ad id=\"qq288-preroll\">\n    <InLine>\n      <AdSystem version=\"1.0\">QQ288</AdSystem>\n      <AdTitle><![CDATA[QQ288 Ads Pre-Roll]]></AdTitle>\n      <Creatives>\n        <Creative id=\"creative-001\" sequence=\"1\">\n          <Linear>\n            <Duration>00:00:30</Duration>\n            <MediaFiles>\n              <MediaFile\n                id=\"qq288-mp4\"\n                delivery=\"progressive\"\n                type=\"video/mp4\"\n                width=\"1920\"\n                height=\"1080\"\n                bitrate=\"4000\"\n                scalable=\"true\"\n                maintainAspectRatio=\"true\"><![CDATA[https://www.asia9sports.com/wp-content/uploads/2016/06/06252.mp4]]></MediaFile>\n            </MediaFiles>\n          </Linear>\n        </Creative>\n      </Creatives>\n    </InLine>\n  </Ad>\n</VAST>\n"
+  },
+  {
+    "url": "https://z2.idlixku.com/api/watch/session/media?type=movie&id=dcafa62a-bd25-48ec-aa4f-5ef45753f4fd",
+    "status": 200,
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VAST version=\"3.0\">\n  <Ad id=\"qq288-preroll\">\n    <InLine>\n      <AdSystem version=\"1.0\">QQ288</AdSystem>\n      <AdTitle><![CDATA[QQ288 Ads Pre-Roll]]></AdTitle>\n      <Creatives>\n        <Creative id=\"creative-001\" sequence=\"1\">\n          <Linear>\n            <Duration>00:00:30</Duration>\n            <MediaFiles>\n              <MediaFile\n                id=\"qq288-mp4\"\n                delivery=\"progressive\"\n                type=\"video/mp4\"\n                width=\"1920\"\n                height=\"1080\"\n                bitrate=\"4000\"\n                scalable=\"true\"\n                maintainAspectRatio=\"true\"><![CDATA[https://www.asia9sports.com/wp-content/uploads/2016/06/06252.mp4]]></MediaFile>\n            </MediaFiles>\n          </Linear>\n        </Creative>\n      </Creatives>\n    </InLine>\n  </Ad>\n</VAST>\n"
+  },
+  {
+    "type": "GET",
+    "endpoint": "/api/watch/session/media?movieId=dcafa62a-bd25-48ec-aa4f-5ef45753f4fd",
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VAST version=\"3.0\">\n  <Ad id=\"qq288-preroll\">\n    <InLine>\n      <AdSystem version=\"1.0\">QQ288</AdSystem>\n      <AdTitle><![CDATA[QQ288 Ads Pre-Roll]]></AdTitle>\n      <Creatives>\n        <Creative id=\"creative-001\" sequence=\"1\">\n          <Linear>\n            <Duration>00:00:30</Duration>\n            <MediaFiles>\n              <MediaFile\n                id=\"qq288-mp4\"\n                delivery=\"progressive\"\n                type=\"video/mp4\"\n                width=\"1920\"\n                height=\"1080\"\n                bitrate=\"4000\"\n                scalable=\"true\"\n                maintainAspectRatio=\"true\"><![CDATA[https://www.asia9sports.com/wp-content/uploads/2016/06/06252.mp4]]></MediaFile>\n            </MediaFiles>\n          </Linear>\n        </Creative>\n      </Creatives>\n    </InLine>\n  </Ad>\n</VAST>\n"
+  },
+  {
+    "url": "https://z2.idlixku.com/api/watch/session/media?movieId=dcafa62a-bd25-48ec-aa4f-5ef45753f4fd",
+    "status": 200,
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VAST version=\"3.0\">\n  <Ad id=\"qq288-preroll\">\n    <InLine>\n      <AdSystem version=\"1.0\">QQ288</AdSystem>\n      <AdTitle><![CDATA[QQ288 Ads Pre-Roll]]></AdTitle>\n      <Creatives>\n        <Creative id=\"creative-001\" sequence=\"1\">\n          <Linear>\n            <Duration>00:00:30</Duration>\n            <MediaFiles>\n              <MediaFile\n                id=\"qq288-mp4\"\n                delivery=\"progressive\"\n                type=\"video/mp4\"\n                width=\"1920\"\n                height=\"1080\"\n                bitrate=\"4000\"\n                scalable=\"true\"\n                maintainAspectRatio=\"true\"><![CDATA[https://www.asia9sports.com/wp-content/uploads/2016/06/06252.mp4]]></MediaFile>\n            </MediaFiles>\n          </Linear>\n        </Creative>\n      </Creatives>\n    </InLine>\n  </Ad>\n</VAST>\n"
+  },
+  {
+    "type": "GET",
+    "endpoint": "/api/watch/session/media?id=dcafa62a-bd25-48ec-aa4f-5ef45753f4fd",
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VAST version=\"3.0\">\n  <Ad id=\"qq288-preroll\">\n    <InLine>\n      <AdSystem version=\"1.0\">QQ288</AdSystem>\n      <AdTitle><![CDATA[QQ288 Ads Pre-Roll]]></AdTitle>\n      <Creatives>\n        <Creative id=\"creative-001\" sequence=\"1\">\n          <Linear>\n            <Duration>00:00:30</Duration>\n            <MediaFiles>\n              <MediaFile\n                id=\"qq288-mp4\"\n                delivery=\"progressive\"\n                type=\"video/mp4\"\n                width=\"1920\"\n                height=\"1080\"\n                bitrate=\"4000\"\n                scalable=\"true\"\n                maintainAspectRatio=\"true\"><![CDATA[https://www.asia9sports.com/wp-content/uploads/2016/06/06252.mp4]]></MediaFile>\n            </MediaFiles>\n          </Linear>\n        </Creative>\n      </Creatives>\n    </InLine>\n  </Ad>\n</VAST>\n"
+  },
+  {
+    "url": "https://z2.idlixku.com/api/watch/session/media?id=dcafa62a-bd25-48ec-aa4f-5ef45753f4fd",
+    "status": 200,
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VAST version=\"3.0\">\n  <Ad id=\"qq288-preroll\">\n    <InLine>\n      <AdSystem version=\"1.0\">QQ288</AdSystem>\n      <AdTitle><![CDATA[QQ288 Ads Pre-Roll]]></AdTitle>\n      <Creatives>\n        <Creative id=\"creative-001\" sequence=\"1\">\n          <Linear>\n            <Duration>00:00:30</Duration>\n            <MediaFiles>\n              <MediaFile\n                id=\"qq288-mp4\"\n                delivery=\"progressive\"\n                type=\"video/mp4\"\n                width=\"1920\"\n                height=\"1080\"\n                bitrate=\"4000\"\n                scalable=\"true\"\n                maintainAspectRatio=\"true\"><![CDATA[https://www.asia9sports.com/wp-content/uploads/2016/06/06252.mp4]]></MediaFile>\n            </MediaFiles>\n          </Linear>\n        </Creative>\n      </Creatives>\n    </InLine>\n  </Ad>\n</VAST>\n"
+  },
+  {
+    "url": "https://z2.idlixku.com/api/watch/session/media",
+    "status": 404,
+    "body": "{\"error\":\"Not Found\"}"
+  },
+  {
+    "url": "https://z2.idlixku.com/api/watch/session/media",
+    "status": 404,
+    "body": "{\"error\":\"Not Found\"}"
+  },
+  {
+    "url": "https://z2.idlixku.com/api/watch/session/media",
+    "status": 404,
+    "body": "{\"error\":\"Not Found\"}"
+  },
+  {
+    "url": "https://z2.idlixku.com/api/watch/session/media",
+    "status": 404,
+    "body": "{\"error\":\"Not Found\"}"
+  }
+]

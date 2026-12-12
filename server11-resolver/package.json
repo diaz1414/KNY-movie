@@ -1,0 +1,16 @@
+{
+  "name": "server11-resolver",
+  "version": "1.0.0",
+  "description": "Pterodactyl Node.js Stream Resolver for Server 11",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "puppeteer": "^24.4.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "2b2bonud39zw7": [
+    "/watch-party",
+    "/watch-party/resume"
+  ],
+  "2r8ab1h3v6k7l": [
+    "/watch/session/refresh-claim",
+    "/watch/cast/session",
+    "/watchlist",
+    "/watchlist/favourite"
+  ],
+  "0l1cb95dp52bp": [
+    "/api/watch/session/media"
+  ],
+  "3s9j8ym39hbkk": [
+    "/api/watch/player-events"
+  ],
+  "3og8o7qyjf-lz": [
+    "/watch-party"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Farha",
+  "slug": "farha-2021",
+  "quality": "WEB-DL",
+  "streamUrl": "https://e2e.majorplay.net/v/c90276ece06f672e8a5abcc3487b37e5/config-370520.json?t=c2_3/v/c90276ece06f672e8a5abcc3487b37e5/.1792964533-acKG6-qGCxKfQ1Lu-CnzRt2_menAbpEehDq9yoSQ5rQ&pm=browser",
+  "subtitles": [
+    {
+      "lang": "id",
+      "label": "Indonesian",
+      "path": "https://e2e.majorplay.net/v/c90276ece06f672e8a5abcc3487b37e5/subs-legacy/2988ca180163601908350bc60bfbd7c5.vtt"
+    }
+  ],
+  "videoId": "c90276ece06f672e8a5abcc3487b37e5",
+  "durationSec": null,
+  "scrapedAt": "2026-10-25T20:42:13.746Z"
+}

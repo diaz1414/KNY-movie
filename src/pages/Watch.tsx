@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { getStreamById, type PlayableStream } from '../services/streamService';
 import { LiveVideoPlayer } from '../components/live/LiveVideoPlayer';
+import { CustomPlayer } from '../components/CustomPlayer';
 import Footer from '../components/Footer';
 import {
   ArrowLeft,
@@ -105,7 +106,8 @@ const SERVER_CONFIG = [
   { name: 'Server 7 (Super)', base: 'multiembed.mov' },
   { name: 'Server 8 (Extended)', base: 'warezcdn.com' },
   { name: 'Server 9 (Direct)', base: 'nontongo.win' },
-  { name: 'Server 10 (Alternative)', base: '2embed.cc' }
+  { name: 'Server 10 (Alternative)', base: '2embed.cc' },
+  { name: 'Server 11 (Ultra HD)', base: 'server11-native' }
 ];
 
 const parseLocalDate = (dateStr?: string): Date | null => {
@@ -200,6 +202,16 @@ const Watch: React.FC = () => {
   const [isTrailerOpen, setIsTrailerOpen] = useState(false);
   const [isPlayerLoaded, setIsPlayerLoaded] = useState(false);
   const [playerKey, setPlayerKey] = useState(0);
+
+  // Server 11 States (Direct HLS Stream from Pterodactyl Resolver)
+  const [server11Stream, setServer11Stream] = useState<string | null>(null);
+  const [server11Subtitles, setServer11Subtitles] = useState<{ lang: string; label: string; path: string }[]>([]);
+  const [server11Loading, setServer11Loading] = useState(false);
+  const [server11Error, setServer11Error] = useState<string | null>(null);
+
+  const isServer11 = useMemo(() => {
+    return SERVER_CONFIG[currentServerIndex]?.base === 'server11-native';
+  }, [currentServerIndex]);
 
   const [recommendations, setRecommendations] = useState<TMDBRecommendation[]>([]);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -398,11 +410,56 @@ const Watch: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // 7. Fetch Server 11 Stream from Pterodactyl Resolver
+  useEffect(() => {
+    if (!isServer11 || !movieDetail || liveId) return;
+
+    let isMounted = true;
+    const fetchServer11Stream = async () => {
+      setServer11Loading(true);
+      setServer11Error(null);
+      setServer11Stream(null);
+
+      try {
+        const title = movieDetail.title || movieDetail.name || movieDetail.original_title || '';
+        const releaseDate = movieDetail.release_date || movieDetail.first_air_date || '';
+        const year = releaseDate.split('-')[0] || '';
+        const resolverBase = (import.meta.env.VITE_SERVER11_RESOLVER_URL || 'http://localhost:3001').replace(/\/$/, '');
+
+        const url = `${resolverBase}/api/resolve?title=${encodeURIComponent(title)}&year=${encodeURIComponent(year)}`;
+        const res = await fetch(url, { signal: AbortSignal.timeout(45000) });
+        if (!res.ok) {
+          throw new Error('Tayangan belum tersedia di Server 11');
+        }
+        const data = await res.json();
+        if (isMounted) {
+          if (data.success && data.streamUrl) {
+            setServer11Stream(data.streamUrl);
+            setServer11Subtitles(data.subtitles || []);
+          } else {
+            setServer11Error(data.message || 'Tayangan belum tersedia di Server 11');
+          }
+        }
+      } catch (err: any) {
+        if (isMounted) {
+          console.error('Server 11 resolver error:', err);
+          setServer11Error(err.message || 'Gagal memuat Server 11. Pastikan server resolver aktif.');
+        }
+      } finally {
+        if (isMounted) setServer11Loading(false);
+      }
+    };
+
+    fetchServer11Stream();
+    return () => { isMounted = false; };
+  }, [isServer11, movieDetail, liveId]);
+
   // Compute Player Embed URL
   const playerUrl = useMemo(() => {
     if (!movieId) return '';
     const serverObj = SERVER_CONFIG[currentServerIndex] || SERVER_CONFIG[0];
     const serverBase = serverObj.base;
+    if (serverBase === 'server11-native') return '';
     const extra = isAutoNextEnabled ? (serverBase.includes('vidlink') ? '&autonext=true' : '?autonext=1') : '';
 
     if (isTV) {
@@ -859,6 +916,48 @@ const Watch: React.FC = () => {
                       }) || 'TBA'}
                     </span>
                   </div>
+                </div>
+              ) : isServer11 ? (
+                /* Server 11 Native HLS Player (from Resolver) */
+                <div className="w-full h-full relative bg-black">
+                  {server11Loading ? (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#020202] z-10">
+                      <div className="text-netflix-red font-outfit text-4xl font-black tracking-tighter animate-pulse mb-3">
+                        YKN
+                      </div>
+                      <div className="w-16 h-1 bg-netflix-red/20 rounded-full overflow-hidden mb-4">
+                        <div className="w-full h-full bg-netflix-red animate-pulse" />
+                      </div>
+                      <p className="text-zinc-400 font-bold text-xs uppercase tracking-widest animate-pulse">
+                        Menghubungkan ke Server 11...
+                      </p>
+                    </div>
+                  ) : server11Error ? (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-zinc-950 p-6 text-center z-10">
+                      <div className="w-16 h-16 bg-red-900/20 border border-red-500/30 rounded-2xl flex items-center justify-center text-netflix-red mx-auto mb-4">
+                        <AlertCircle size={32} />
+                      </div>
+                      <h3 className="text-lg font-black uppercase text-white mb-2">Server 11 Belum Tersedia</h3>
+                      <p className="text-zinc-400 text-xs max-w-md mb-6">{server11Error}</p>
+                      <button
+                        onClick={() => handleSelectServer(0)}
+                        className="px-6 py-2.5 bg-netflix-red hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider rounded-full transition-all cursor-pointer shadow-lg shadow-netflix-red/20"
+                      >
+                        Beralih ke Server 1 (Primary)
+                      </button>
+                    </div>
+                  ) : server11Stream ? (
+                    <CustomPlayer
+                      key={server11Stream}
+                      url={server11Stream}
+                      type="hls"
+                      subtitles={server11Subtitles}
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black text-zinc-500 text-xs font-bold uppercase tracking-widest">
+                      Pilih Tayangan untuk Memutar di Server 11
+                    </div>
+                  )}
                 </div>
               ) : (
                 /* Active Video Player with smooth loader */

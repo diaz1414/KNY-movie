@@ -10,6 +10,7 @@ interface CustomPlayerProps {
   keyId?: string;
   keyVal?: string; // Use keyVal to avoid React 'key' prop conflict
   keys?: Record<string, string>;
+  subtitles?: { lang: string; label: string; path: string }[];
 }
 
 const getYouTubeEmbedUrl = (url: string): string => {
@@ -20,7 +21,7 @@ const getYouTubeEmbedUrl = (url: string): string => {
   return videoId ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1` : url;
 };
 
-export const CustomPlayer: React.FC<CustomPlayerProps> = ({ url, type, keyId, keyVal, keys }) => {
+export const CustomPlayer: React.FC<CustomPlayerProps> = ({ url, type, keyId, keyVal, keys, subtitles }) => {
   const { t } = useTranslation();
   const [refreshKey, setRefreshKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -237,6 +238,20 @@ export const CustomPlayer: React.FC<CustomPlayerProps> = ({ url, type, keyId, ke
 
         const isLive = player.isLive();
         setIsLiveStream(isLive);
+
+        // Attach external subtitles if provided
+        if (subtitles && Array.isArray(subtitles) && subtitles.length > 0) {
+          for (const sub of subtitles) {
+            try {
+              if (sub.path) {
+                await player.addTextTrackAsync(sub.path, sub.lang || 'id', 'subtitles', 'text/vtt');
+              }
+            } catch (subErr) {
+              console.warn('Failed to add external text track:', subErr);
+            }
+          }
+          (player as any).setTextTrackVisibility?.(true);
+        }
 
         setLoading(false);
         setIsPlaying(true);

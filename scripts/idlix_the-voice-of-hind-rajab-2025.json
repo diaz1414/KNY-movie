@@ -1,0 +1,20 @@
+{
+  "title": "The Voice of Hind Rajab",
+  "slug": "the-voice-of-hind-rajab-2025",
+  "quality": "WEB-DL",
+  "tmdbId": 1480382,
+  "imdbId": "tt36943034",
+  "streamUrl": "https://e2e.majorplay.net/v/c91fc6b9015cc76d9707e5813d77356e/config-793183.json?t=c2_3/v/c91fc6b9015cc76d9707e5813d77356e/.1792964658-ggw07cBgExUSGwbnM4d5UDncU4nzgG8VYqnXaG1VwJU&pm=browser",
+  "streamType": "application/x-mpegURL (HLS)",
+  "subtitles": [
+    {
+      "lang": "id",
+      "label": "Indonesian",
+      "path": "https://e2e.majorplay.net/v/c91fc6b9015cc76d9707e5813d77356e/subs-legacy/e119f38bb03aab8411a6a61a5c582833.vtt"
+    }
+  ],
+  "videoId": "c91fc6b9015cc76d9707e5813d77356e",
+  "ttlSeconds": 3600,
+  "expiresAt": "26/10/2026, 04.44.18",
+  "scrapedAt": "2026-10-25T20:44:19.335Z"
+}

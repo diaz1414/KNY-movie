@@ -1,0 +1,72 @@
+{
+  "url": "https://z2.idlixku.com/movie/the-voice-of-hind-rajab-2025",
+  "title": "The Voice of Hind Rajab (2025) / IDLIX",
+  "servers": [
+    {
+      "name": "HTML scan",
+      "iframeSrc": "https://www.youtube.com/embed/JkeKrG0YONQ?autoplay=1&amp;rel=0"
+    }
+  ],
+  "networkEmbeds": [
+    {
+      "from": "https://z2.idlixku.com/_next/static/chunks/24ax47w5c8a-x.js?dpl=20261025122532-4",
+      "embed": "https://www.youtube.com/embed/${U}?autoplay=1&rel=0`,className:"
+    },
+    {
+      "from": "https://www.youtube.com/embed/JkeKrG0YONQ?autoplay=1&rel=0",
+      "embed": "https://www.youtube.com/embed/JkeKrG0YONQ?autoplay"
+    },
+    {
+      "from": "https://www.youtube.com/s/player/cbcfbf2f/player_embed_es6.vflset/id_ID/base.js",
+      "embed": "https://www.youtube.com/embed/${a.videoId}`,playbackContext:{contentPlaybackContext:Gr(a,b,c)}}}"
+    }
+  ],
+  "rscEmbeds": [],
+  "domIframes": [
+    {
+      "src": "https://www.youtube.com/embed/JkeKrG0YONQ?autoplay=1&rel=0",
+      "dataSrc": "",
+      "id": "",
+      "className": "w-full h-full rounded-xl"
+    }
+  ],
+  "domLinks": [
+    {
+      "href": "https://t.me/idlixstream",
+      "text": ""
+    }
+  ],
+  "apiCalls": [
+    {
+      "url": "https://z2.idlixku.com/api/admin/settings/public",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "url": "https://z2.idlixku.com/api/me/signals/public",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "url": "https://z2.idlixku.com/api/movies/the-voice-of-hind-rajab-2025",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "url": "https://z2.idlixku.com/api/watchlist/counts?contentType=movie&contentId=dcafa62a-bd25-48ec-aa4f-5ef45753f4fd",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "url": "https://z2.idlixku.com/api/movies/the-voice-of-hind-rajab-2025/related",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "url": "https://z2.idlixku.com/api/comments?targetType=movie&targetId=dcafa62a-bd25-48ec-aa4f-5ef45753f4fd&sort=best&filter=all&limit=10",
+      "status": 200,
+      "contentType": "application/json"
+    }
+  ],
+  "scrapedAt": "2026-10-25T20:25:41.225Z"
+}
